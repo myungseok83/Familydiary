@@ -4,9 +4,9 @@
 <base target="_top">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>&#xc131;&#xc7a5;&#xc77c;&#xae30; v3.4</title>
+<title>&#xc131;&#xc7a5;&#xc77c;&#xae30; v3.5</title>
 <script>
-/* \uc624\ub958 \uac10\uc9c0 v3.4: \uc544\ub798 \ud070 \ucf54\ub4dc\uac00 \uba48\ucdb0\ub3c4 \ud654\uba74\uc5d0 \uc774\uc720\ub97c \ubcf4\uc5ec\uc90c */
+/* \uc624\ub958 \uac10\uc9c0 v3.5: \uc544\ub798 \ud070 \ucf54\ub4dc\uac00 \uba48\ucdb0\ub3c4 \ud654\uba74\uc5d0 \uc774\uc720\ub97c \ubcf4\uc5ec\uc90c */
 /* ===================== SETTING =====================
    API_URL : Apps Script web app address (ends with /exec)
    ex) window.API_URL = 'https://script.google.com/macros/s/XXXX/exec';
@@ -35,7 +35,7 @@ window.onerror = function(msg, src, line, col){
   if (window.showErr) { window.showErr('HTML_CODE', t); return; }
   window.__errs.push(t);
   var b = document.getElementById('bootMsg');
-  if (b) b.innerHTML = '<b style="color:#a12a1e">\u26a0\ufe0f \uc624\ub958 (v3.4)</b><br>' + window.__errs.join('<br>') + '<br><small>\uc774 \ud654\uba74\uc744 \uce90\ucc98\ud574\uc11c \ubcf4\ub0b4\uc8fc\uc138\uc694</small>';
+  if (b) b.innerHTML = '<b style="color:#a12a1e">\u26a0\ufe0f \uc624\ub958 (v3.5)</b><br>' + window.__errs.join('<br>') + '<br><small>\uc774 \ud654\uba74\uc744 \uce90\ucc98\ud574\uc11c \ubcf4\ub0b4\uc8fc\uc138\uc694</small>';
 };
 
 </script>
@@ -134,6 +134,10 @@ nav button.on{color:var(--accent);font-weight:700}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap}
 .thumbs .t{position:relative;width:76px;height:76px;border-radius:10px;overflow:hidden;background:#eee}
 .thumbs .t img{width:100%;height:100%;object-fit:cover}
+.wold-h{font-size:13px;color:var(--sub);font-weight:600;margin-bottom:-4px}
+.thumbs .t .tpl{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:22px;text-shadow:0 1px 4px rgba(0,0,0,.6);pointer-events:none}
+.thumbs .t.wdel img{opacity:.3;filter:grayscale(1)}
+.thumbs .t .wdel-tag{position:absolute;left:4px;bottom:4px;background:#d64545;color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:6px}
 .thumbs .t button{position:absolute;right:2px;top:2px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:12px}
 .addimg{width:76px;height:76px;border-radius:10px;border:2px dashed #d8cfc4;display:grid;place-items:center;color:var(--sub);font-size:24px;background:#fff}
 
@@ -269,7 +273,7 @@ nav button{position:relative}
 </head>
 <body>
 <div id="app">
-  <div id="bootMsg" style="padding:60px 24px;text-align:center;color:#8a837a;line-height:1.7">&#x1f331; &#xc131;&#xc7a5;&#xc77c;&#xae30; v3.4<br>&#xbd88;&#xb7ec;&#xc624;&#xb294; &#xc911;&#x2026;</div>
+  <div id="bootMsg" style="padding:60px 24px;text-align:center;color:#8a837a;line-height:1.7">&#x1f331; &#xc131;&#xc7a5;&#xc77c;&#xae30; v3.5<br>&#xbd88;&#xb7ec;&#xc624;&#xb294; &#xc911;&#x2026;</div>
   <!-- &#xb85c;&#xadf8;&#xc778; -->
   <section id="login" class="login hidden">
     <div style="font-size:52px">&#x1f331;</div>
@@ -286,7 +290,7 @@ nav button{position:relative}
   <section id="main" class="hidden">
     <header>
       <div class="hrow">
-        <div class="logo">&#xc131;&#xc7a5;&#xc77c;&#xae30;<small>v3.4</small></div>
+        <div class="logo">&#xc131;&#xc7a5;&#xc77c;&#xae30;<small>v3.5</small></div>
         <div class="hspace"></div>
         <button class="iconbtn" title="&#xc54c;&#xb9bc; &#xc124;&#xc815;" onclick="openNotify()">&#x1f514;</button>
         <button class="iconbtn" title="&#xc0c8;&#xb85c;&#xace0;&#xce68;" onclick="refreshAll()">&#x1f504;</button>
@@ -390,8 +394,8 @@ nav button{position:relative}
 <div id="loading" class="loading hidden"><div style="text-align:center"><div class="spin" style="margin:0 auto"></div><div id="loadMsg" style="margin-top:12px;font-size:14px;font-weight:600;color:var(--ink);line-height:1.5"></div></div></div>
 
 <script type="text/plain" id="appjs">
-/* \uc131\uc7a5\uc77c\uae30 \uc6f9\uc571 \ud654\uba74 v3.4 */
-const APP_VERSION = '3.4';
+/* \uc131\uc7a5\uc77c\uae30 \uc6f9\uc571 \ud654\uba74 v3.5 */
+const APP_VERSION = '3.5';
 const S = {
   pw: '', me: '', users: [], children: [], posts: [], comments: [], growth: [], chats: [],
   filter: '\uc804\uccb4', shown: 20, tab: 'board', gChild: '', metric: 'height', chart: null,
@@ -928,10 +932,37 @@ function sortPicked(files){
   return out;
 }
 let wFiles = [];
+let wDel = { post: new Set(), media: new Set() };   // \uc218\uc815 \ud654\uba74\uc5d0\uc11c '\uc0ad\uc81c \uc608\uc815'\uc73c\ub85c \ud45c\uc2dc\ud55c \uac83 (\uc800\uc7a5\ud560 \ub54c \uc9c0\uc6c0)
+// \uc218\uc815 \ud654\uba74: \uc774\ubbf8 \uc62c\ub9b0 \uc0ac\uc9c4(\ubcf8\ubb38 \uc0ac\uc9c4\uce78 + \ud568\uaed8 \uc62c\ub9b0 \uc0ac\uc9c4\u00b7\ub3d9\uc601\uc0c1) \ubcf4\uc5ec\uc8fc\uae30
+async function renderWOld(postId){
+  const box = $('wOld'); if (!box) return;
+  const p = S.posts.find(x => x.id === postId); if (!p) return;
+  try { await ensureMedia(); } catch(e){}
+  if (!$('wOld')) return;
+  const own = p.images.map((r, i) => ({ type: 'post', key: i, ref: r, video: false }));
+  const linked = (S.media || []).filter(m => m.postId === postId).map(m => ({ type: 'media', key: m.id, ref: { id: m.id }, video: m.video }));
+  const list = own.concat(linked);
+  $('wOldH').textContent = '\uc774\ubbf8 \uc62c\ub9b0 \uc0ac\uc9c4\u00b7\ub3d9\uc601\uc0c1 ' + list.length + '\uac1c' + (wDel.post.size + wDel.media.size ? ` (\uc0ad\uc81c \uc608\uc815 ${wDel.post.size + wDel.media.size}\uac1c)` : '');
+  if (!list.length){ box.innerHTML = '<div style="font-size:12px;color:var(--sub)">\uc5c6\uc5b4\uc694</div>'; return; }
+  box.innerHTML = list.map(o => {
+    const del = o.type === 'post' ? wDel.post.has(o.key) : wDel.media.has(o.key);
+    return `<div class="t ${del ? 'wdel' : ''}"><img data-ref='${esc(JSON.stringify(o.ref))}' alt="">${o.video ? '<span class="tpl">\u25b6</span>' : ''}
+      ${del ? '<span class="wdel-tag">\uc0ad\uc81c</span>' : ''}
+      <button onclick="toggleWDel('${o.type}','${esc(String(o.key))}','${postId}')" title="${del ? '\ub418\ub3cc\ub9ac\uae30' : '\uc0ad\uc81c'}">${del ? '\u21ba' : '\u2715'}</button></div>`;
+  }).join('');
+  hydrate(box);
+}
+function toggleWDel(type, key, postId){
+  const set = type === 'post' ? wDel.post : wDel.media;
+  const k = type === 'post' ? Number(key) : key;
+  set.has(k) ? set.delete(k) : set.add(k);
+  renderWOld(postId);
+}
 function openWrite(editId){
   const p = editId ? S.posts.find(x => x.id === editId) : null;
   wFiles.forEach(f => { try { URL.revokeObjectURL(f.url); } catch(e){} });
   wFiles = [];
+  wDel = { post: new Set(), media: new Set() };
   const tg = p ? normTarget(p.target) : (S.filter !== '\uc804\uccb4' ? S.filter : '\ubaa8\ub450');
   const opts = ['\ubaa8\ub450', ...S.children.map(c => c.name)];
   openLayer(`<div class="top"><button class="iconbtn" onclick="closeLayer()">\u2715</button><div class="tt">${p?'\uc77c\uae30 \uc218\uc815':'\uc0c8 \uc77c\uae30'}</div>
@@ -943,6 +974,8 @@ function openWrite(editId){
       <label>\uc81c\ubaa9</label><input id="wTitle" value="${p?esc(p.title):''}" placeholder="\uc624\ub298\uc758 \uc81c\ubaa9">
       <label>\ub0b4\uc6a9</label><textarea id="wContent" placeholder="\uc624\ub298 \uc788\uc5c8\ub358 \uc77c\uc744 \ub0a8\uaca8\uc8fc\uc138\uc694">${p?esc(p.content):''}</textarea>
       <label>${p ? '\uc0ac\uc9c4\u00b7\ub3d9\uc601\uc0c1 \ucd94\uac00' : '\uc0ac\uc9c4\u00b7\ub3d9\uc601\uc0c1'} <span style="font-weight:400">(\uc0ac\uc9c4 ${MAX_PHOTOS}\uc7a5, \ub3d9\uc601\uc0c1 ${MAX_VIDEOS}\uac1c\uae4c\uc9c0 \u00b7 \ub3d9\uc601\uc0c1 1\uac1c ${MAX_VIDEO_MB}MB \uc774\ud558)</span></label>
+      ${p ? `<div class="wold-h" id="wOldH">\uc774\ubbf8 \uc62c\ub9b0 \uc0ac\uc9c4\u00b7\ub3d9\uc601\uc0c1</div><div class="thumbs" id="wOld"><div style="font-size:12px;color:var(--sub)">\ubd88\ub7ec\uc624\ub294 \uc911\u2026</div></div>
+      <div class="wold-h">\uc0c8\ub85c \ucd94\uac00</div>` : ''}
       <div class="thumbs" id="wThumbs"></div>
       <label style="display:flex;align-items:center;gap:8px;font-weight:500;color:var(--ink)">
         <input type="checkbox" id="wOrig" style="width:20px;height:20px" ${lsGet('origQ', true) ? 'checked' : ''} onchange="lsSet('origQ', this.checked)">
@@ -953,6 +986,7 @@ function openWrite(editId){
       <input type="file" id="wVideo" accept="video/*" multiple class="hidden" onchange="addWFiles(this,'video')">
     </div></div>`);
   renderWThumbs();
+  if (p) renderWOld(p.id);
 }
 function pickTarget(b){ document.querySelectorAll('#wTarget .chip').forEach(x => x.classList.toggle('on', x === b)); }
 function addWFiles(inp, kind){
@@ -1098,6 +1132,13 @@ async function savePost(editId){
     let postId = editId, rest = files;
     if (editId){
       S.posts = await api('updatePost', S.me, editId, { title, content, target, time });
+      const nDel = wDel.post.size + wDel.media.size; let k = 0;
+      for (const id of wDel.media){ busy(true, `\uc0ad\uc81c \uc911 ${++k}/${nDel}`); try { await api('deleteMedia', S.me, id); } catch(e){ showErr('\uc0ac\uc9c4 \uc0ad\uc81c', e); } }
+      for (const idx of [...wDel.post].sort((a, b) => b - a)){        // \ub4a4\uc5d0\uc11c\ubd80\ud130 \uc9c0\uc6cc\uc57c \uc21c\uc11c\uac00 \uc548 \uaf2c\uc784
+        busy(true, `\uc0ad\uc81c \uc911 ${++k}/${nDel}`);
+        try { S.posts = await api('deletePostImage', S.me, editId, idx); } catch(e){ showErr('\uc0ac\uc9c4 \uc0ad\uc81c', e); }
+      }
+      if (nDel){ S.media = null; S.mediaP = null; }
     } else {
       // \uc55e 5\uc7a5\uc740 \uac8c\uc2dc\ud310 \uc0ac\uc9c4\uce78(\uc571\uc2dc\ud2b8 \ud638\ud658), \ub098\uba38\uc9c0\ub294 Multi file upload
       const first = original ? [] : files.filter(f => f.kind === 'photo').slice(0, 5);
@@ -1775,7 +1816,7 @@ window.addEventListener('popstate', () => { if ($('layer').children.length) clos
 start();
 </script>
 <script>
-/* v3.4 loader */
+/* v3.5 loader */
 (function(){
   var el = document.getElementById('appjs');
   window.__appCode = el ? el.textContent : '';

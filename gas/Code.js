@@ -1,7 +1,7 @@
 /**
  * 성장일기 웹앱 - 서버 코드 (Apps Script 프로젝트의 Code.gs)
- * VERSION: V3.4
- * 버전: v3.4
+ * VERSION: V3.5
+ * 버전: v3.5
  * ※ GitHub 저장소 myungseok83/Familydiary 의 gas/Code.js 가 바뀌면 자동으로 Apps Script 에 배포됨
  * ※ 비밀 값(가족 비밀번호, GIPHY 키)은 코드에 쓰지 않고 '스크립트 속성'에 넣음 (저장소가 공개라서)
  *    Apps Script 편집기 → ⚙️ 프로젝트 설정 → 스크립트 속성
@@ -9,7 +9,7 @@
  *      GIPHY_API_KEY   : GIPHY API 키 (없으면 GIF 검색 안 됨)
  * 데이터: 기존 '성장일기' 구글 시트를 그대로 사용 (앱시트와 동시 사용 가능)
  */
-const APP_VERSION = '3.4';
+const APP_VERSION = '3.5';
 const SPREADSHEET_ID = '1cdRe4DVc41KBOTPiOTdqeMqnua6k8BGJUEsysKZuEEw';
 
 // 스크립트 속성 읽기 — 가족 비밀번호(FAMILY_PASSWORD)는 여기서 가져옴 (없으면 비밀번호 없이 입장)
@@ -53,7 +53,7 @@ function doGet() {
    ※ 배포 설정: 실행 = 나, 액세스 = '모든 사용자' (로그인 필요 없는 쪽) */
 const API_FUNCS = {
   hello, init, reload, getImage,
-  addPost, updatePost, deletePost, likePost, addComment, deleteComment,
+  addPost, updatePost, deletePost, deletePostImage, likePost, addComment, deleteComment,
   getMedia, addMedia, registerMedia, notifyMedia, deleteMedia, scanOrphans, cleanOrphans,
   addGrowth, deleteGrowth,
   getChats, sendChat, startUpload, uploadChunk, sendChatFile, getFileData, deleteChat,
@@ -445,6 +445,23 @@ function deletePost(pw, me, id) {
     deleteRowsWhere_(SHEET.MEDIA, r => String(r['Link_ID'] || '').trim() === String(id)).forEach(r => mediaRowIds_(r).forEach(x => files.push(x)));
     deleteRowsWhere_(SHEET.COMMENT, r => String(r['해당게시글ID'] || '').trim() === String(id));
     trashUnused_(files);
+    return getPosts_();
+  });
+}
+// 일기 본문 사진(게시판 사진칸) 1장 지우기 — index 는 화면에 보이는 순서(0부터)
+function deletePostImage(pw, me, postId, index) {
+  check_(pw);
+  return lock_(() => {
+    const f = findRow_(SHEET.POST, postId);
+    const t = table_(SHEET.POST);
+    const r = t.rows.find(x => x._row === f.row);
+    if (String(r['작성자']).trim() !== me) throw new Error('작성자만 수정할 수 있습니다.');
+    let n = -1, hit = -1;
+    PATH_COLS.forEach((p, i) => { if (hit < 0 && imgRef_(r[p], r[URL_COLS[i]])) { n++; if (n === Number(index)) hit = i; } });
+    if (hit < 0) throw new Error('사진을 찾을 수 없어요.');
+    const fileId = driveId_(r[URL_COLS[hit]]) || driveId_(r[PATH_COLS[hit]]) || (r[PATH_COLS[hit]] ? resolvePath_(r[PATH_COLS[hit]]) : '');
+    [PATH_COLS[hit], URL_COLS[hit]].forEach(h => { const c = t.headers.indexOf(h); if (c >= 0) f.sh.getRange(f.row, c + 1).setValue(''); });
+    trashUnused_([fileId]);
     return getPosts_();
   });
 }
