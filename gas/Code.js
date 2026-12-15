@@ -1,7 +1,7 @@
 /**
  * 성장일기 웹앱 - 서버 코드 (Apps Script 프로젝트의 Code.gs)
- * VERSION: V3.7
- * 버전: v3.7
+ * VERSION: V3.8
+ * 버전: v3.8
  * ※ GitHub 저장소 myungseok83/Familydiary 의 gas/Code.js 가 바뀌면 자동으로 Apps Script 에 배포됨
  * ※ 비밀 값(가족 비밀번호, GIPHY 키)은 코드에 쓰지 않고 '스크립트 속성'에 넣음 (저장소가 공개라서)
  *    Apps Script 편집기 → ⚙️ 프로젝트 설정 → 스크립트 속성
@@ -9,7 +9,7 @@
  *      GIPHY_API_KEY   : GIPHY API 키 (없으면 GIF 검색 안 됨)
  * 데이터: 기존 '성장일기' 구글 시트를 그대로 사용 (앱시트와 동시 사용 가능)
  */
-const APP_VERSION = '3.7';
+const APP_VERSION = '3.8';
 const SPREADSHEET_ID = '1cdRe4DVc41KBOTPiOTdqeMqnua6k8BGJUEsysKZuEEw';
 
 // 스크립트 속성 읽기 — 가족 비밀번호(FAMILY_PASSWORD)는 여기서 가져옴 (없으면 비밀번호 없이 입장)
