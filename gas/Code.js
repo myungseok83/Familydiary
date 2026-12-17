@@ -1,7 +1,7 @@
 /**
  * 성장일기 웹앱 - 서버 코드 (Apps Script 프로젝트의 Code.gs)
- * VERSION: V3.8
- * 버전: v3.8
+ * VERSION: V3.9
+ * 버전: v3.9
  * ※ GitHub 저장소 myungseok83/Familydiary 의 gas/Code.js 가 바뀌면 자동으로 Apps Script 에 배포됨
  * ※ 비밀 값(가족 비밀번호, GIPHY 키)은 코드에 쓰지 않고 '스크립트 속성'에 넣음 (저장소가 공개라서)
  *    Apps Script 편집기 → ⚙️ 프로젝트 설정 → 스크립트 속성
@@ -9,7 +9,7 @@
  *      GIPHY_API_KEY   : GIPHY API 키 (없으면 GIF 검색 안 됨)
  * 데이터: 기존 '성장일기' 구글 시트를 그대로 사용 (앱시트와 동시 사용 가능)
  */
-const APP_VERSION = '3.8';
+const APP_VERSION = '3.9';
 const SPREADSHEET_ID = '1cdRe4DVc41KBOTPiOTdqeMqnua6k8BGJUEsysKZuEEw';
 
 // 스크립트 속성 읽기 — 가족 비밀번호(FAMILY_PASSWORD)는 여기서 가져옴 (없으면 비밀번호 없이 입장)
@@ -193,27 +193,35 @@ function getImage(pw, ref, size) {
   if (!id) return '';
   const cache = CacheService.getScriptCache();
   const sz = Math.min(Math.max(Number(size) || 1000, 200), 2400);   // 화면용 1000, 크게 보기 2000
-  const ck = 'img:' + id + ':' + sz;
+  const ck = 'img2:' + id + ':' + sz;   // v3.9: 예전에 잘못 저장된(깨진) 캐시를 피하려고 키 변경
   const c = cache.get(ck);
   if (c) return c;
   let data = '';
+  const isImg = r => r && r.getResponseCode() === 200 && /^image\//.test(String(r.getBlob().getContentType() || ''));
   try {
     const token = ScriptApp.getOAuthToken();
     const opt = { headers: { Authorization: 'Bearer ' + token }, muteHttpExceptions: true };
-    const meta = JSON.parse(UrlFetchApp.fetch(
-      'https://www.googleapis.com/drive/v3/files/' + id + '?fields=thumbnailLink', opt).getContentText());
+    const metaRes = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + id + '?fields=thumbnailLink', opt);
+    const meta = metaRes.getResponseCode() === 200 ? JSON.parse(metaRes.getContentText()) : {};
     if (meta.thumbnailLink) {
-      const blob = UrlFetchApp.fetch(meta.thumbnailLink.replace(/=s\d+$/, '=s' + sz), opt).getBlob();
-      data = 'data:' + (blob.getContentType() || 'image/jpeg') + ';base64,' + Utilities.base64Encode(blob.getBytes());
+      const r = UrlFetchApp.fetch(meta.thumbnailLink.replace(/=s\d+$/, '=s' + sz), opt);
+      if (isImg(r)) {   // v3.9: 오류 화면(HTML)을 사진으로 착각하지 않게 확인
+        const blob = r.getBlob();
+        data = 'data:' + blob.getContentType() + ';base64,' + Utilities.base64Encode(blob.getBytes());
+      }
     }
-  } catch (e) { /* 아래 원본으로 대체 */ }
+  } catch (e) { /* 아래로 대체 */ }
   if (!data) {
-    const file = DriveApp.getFileById(id);
-    if (/^image\//.test(file.getMimeType()) && file.getSize() < 5e6) {
-      const blob = file.getBlob();
-      const bytes = blob.getBytes();
-      data = 'data:' + blob.getContentType() + ';base64,' + Utilities.base64Encode(bytes);
-    }
+    try {
+      const file = DriveApp.getFileById(id);
+      if (/^image\//.test(file.getMimeType()) && file.getSize() < 5e6) {
+        const blob = file.getBlob();
+        data = 'data:' + blob.getContentType() + ';base64,' + Utilities.base64Encode(blob.getBytes());
+      } else {
+        const tb = file.getThumbnail();   // v3.9: 큰 사진·동영상은 드라이브 썸네일로
+        if (tb) data = 'data:' + (tb.getContentType() || 'image/png') + ';base64,' + Utilities.base64Encode(tb.getBytes());
+      }
+    } catch (e) { /* 접근 불가 */ }
   }
   if (data && data.length < 95000) cache.put(ck, data, 21600);
   return data;
