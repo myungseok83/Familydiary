@@ -1,7 +1,7 @@
 /**
  * 성장일기 웹앱 - 서버 코드 (Apps Script 프로젝트의 Code.gs)
- * VERSION: V3.9
- * 버전: v3.9
+ * VERSION: V3.10
+ * 버전: v3.10
  * ※ GitHub 저장소 myungseok83/Familydiary 의 gas/Code.js 가 바뀌면 자동으로 Apps Script 에 배포됨
  * ※ 비밀 값(가족 비밀번호, GIPHY 키)은 코드에 쓰지 않고 '스크립트 속성'에 넣음 (저장소가 공개라서)
  *    Apps Script 편집기 → ⚙️ 프로젝트 설정 → 스크립트 속성
@@ -9,7 +9,7 @@
  *      GIPHY_API_KEY   : GIPHY API 키 (없으면 GIF 검색 안 됨)
  * 데이터: 기존 '성장일기' 구글 시트를 그대로 사용 (앱시트와 동시 사용 가능)
  */
-const APP_VERSION = '3.9';
+const APP_VERSION = '3.10';
 const SPREADSHEET_ID = '1cdRe4DVc41KBOTPiOTdqeMqnua6k8BGJUEsysKZuEEw';
 
 // 스크립트 속성 읽기 — 가족 비밀번호(FAMILY_PASSWORD)는 여기서 가져옴 (없으면 비밀번호 없이 입장)
@@ -928,4 +928,21 @@ function deleteChat(pw, me, id) {
     trashUnused_(files);
     return chatPayload_(me, true);
   });
+}
+
+/* v3.10 점검용: Apps Script 편집기에서 debugImage 를 실행하면 대표사진 불러오기 단계별 결과를 로그로 보여줌 */
+function debugImage() {
+  const id = '1x2kAywMf7lI-fti2Z50fbx_0YHqQFfFX';   // 3번째 이뽑기 대표사진
+  Logger.log('실행 계정: %s', Session.getEffectiveUser().getEmail());
+  try { const f = DriveApp.getFileById(id); Logger.log('① 파일 접근 OK: %s / %s / %s bytes / 소유자 %s', f.getName(), f.getMimeType(), f.getSize(), f.getOwner() && f.getOwner().getEmail()); }
+  catch (e) { Logger.log('① 파일 접근 실패: %s', e.message); }
+  try {
+    const opt = { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true };
+    const m = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + id + '?fields=thumbnailLink', opt);
+    Logger.log('② 썸네일 주소 응답 %s: %s', m.getResponseCode(), m.getContentText().slice(0, 200));
+    const link = (JSON.parse(m.getContentText()) || {}).thumbnailLink;
+    if (link) { const r = UrlFetchApp.fetch(link.replace(/=s\d+$/, '=s1000'), opt); Logger.log('③ 썸네일 응답 %s / %s / %s bytes', r.getResponseCode(), r.getBlob().getContentType(), r.getBlob().getBytes().length); }
+  } catch (e) { Logger.log('②③ 실패: %s', e.message); }
+  try { const fp = familyPw_(); const d = getImage(fp, { id: id }, 1000); Logger.log('④ getImage 결과: %s자, 시작 %s', (d || '').length, (d || '').slice(0, 30)); }
+  catch (e) { Logger.log('④ getImage 실패: %s', e.message); }
 }

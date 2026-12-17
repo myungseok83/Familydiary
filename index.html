@@ -4,9 +4,9 @@
 <base target="_top">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>&#xc131;&#xc7a5;&#xc77c;&#xae30; v3.9</title>
+<title>&#xc131;&#xc7a5;&#xc77c;&#xae30; v3.10</title>
 <script>
-/* \uc624\ub958 \uac10\uc9c0 v3.9: \uc544\ub798 \ud070 \ucf54\ub4dc\uac00 \uba48\ucdb0\ub3c4 \ud654\uba74\uc5d0 \uc774\uc720\ub97c \ubcf4\uc5ec\uc90c */
+/* \uc624\ub958 \uac10\uc9c0 v3.10: \uc544\ub798 \ud070 \ucf54\ub4dc\uac00 \uba48\ucdb0\ub3c4 \ud654\uba74\uc5d0 \uc774\uc720\ub97c \ubcf4\uc5ec\uc90c */
 /* ===================== SETTING =====================
    API_URL : Apps Script web app address (ends with /exec)
    ex) window.API_URL = 'https://script.google.com/macros/s/XXXX/exec';
@@ -35,7 +35,7 @@ window.onerror = function(msg, src, line, col){
   if (window.showErr) { window.showErr('HTML_CODE', t); return; }
   window.__errs.push(t);
   var b = document.getElementById('bootMsg');
-  if (b) b.innerHTML = '<b style="color:#a12a1e">\u26a0\ufe0f \uc624\ub958 (v3.9)</b><br>' + window.__errs.join('<br>') + '<br><small>\uc774 \ud654\uba74\uc744 \uce90\ucc98\ud574\uc11c \ubcf4\ub0b4\uc8fc\uc138\uc694</small>';
+  if (b) b.innerHTML = '<b style="color:#a12a1e">\u26a0\ufe0f \uc624\ub958 (v3.10)</b><br>' + window.__errs.join('<br>') + '<br><small>\uc774 \ud654\uba74\uc744 \uce90\ucc98\ud574\uc11c \ubcf4\ub0b4\uc8fc\uc138\uc694</small>';
 };
 
 </script>
@@ -273,7 +273,7 @@ nav button{position:relative}
 </head>
 <body>
 <div id="app">
-  <div id="bootMsg" style="padding:60px 24px;text-align:center;color:#8a837a;line-height:1.7">&#x1f331; &#xc131;&#xc7a5;&#xc77c;&#xae30; v3.9<br>&#xbd88;&#xb7ec;&#xc624;&#xb294; &#xc911;&#x2026;</div>
+  <div id="bootMsg" style="padding:60px 24px;text-align:center;color:#8a837a;line-height:1.7">&#x1f331; &#xc131;&#xc7a5;&#xc77c;&#xae30; v3.10<br>&#xbd88;&#xb7ec;&#xc624;&#xb294; &#xc911;&#x2026;</div>
   <!-- &#xb85c;&#xadf8;&#xc778; -->
   <section id="login" class="login hidden">
     <div style="font-size:52px">&#x1f331;</div>
@@ -290,7 +290,7 @@ nav button{position:relative}
   <section id="main" class="hidden">
     <header>
       <div class="hrow">
-        <div class="logo">&#xc131;&#xc7a5;&#xc77c;&#xae30;<small>v3.9</small></div>
+        <div class="logo">&#xc131;&#xc7a5;&#xc77c;&#xae30;<small>v3.10</small></div>
         <div class="hspace"></div>
         <button class="iconbtn" title="&#xc54c;&#xb9bc; &#xc124;&#xc815;" onclick="openNotify()">&#x1f514;</button>
         <button class="iconbtn" title="&#xc0c8;&#xb85c;&#xace0;&#xce68;" onclick="refreshAll()">&#x1f504;</button>
@@ -394,8 +394,8 @@ nav button{position:relative}
 <div id="loading" class="loading hidden"><div style="text-align:center"><div class="spin" style="margin:0 auto"></div><div id="loadMsg" style="margin-top:12px;font-size:14px;font-weight:600;color:var(--ink);line-height:1.5"></div></div></div>
 
 <script type="text/plain" id="appjs">
-/* \uc131\uc7a5\uc77c\uae30 \uc6f9\uc571 \ud654\uba74 v3.9 */
-const APP_VERSION = '3.9';
+/* \uc131\uc7a5\uc77c\uae30 \uc6f9\uc571 \ud654\uba74 v3.10 */
+const APP_VERSION = '3.10';
 const S = {
   pw: '', me: '', users: [], children: [], posts: [], comments: [], growth: [], chats: [],
   filter: '\uc804\uccb4', shown: 20, tab: 'board', gChild: '', metric: 'height', chart: null,
@@ -500,7 +500,7 @@ function loadImg(el){
   const fallback = () => viaServer(ref, size).then(d => { if (d) { el.onload = ok; el.src = d; } });
   if (ref.id && !S.noDirect){
     el.onerror = () => { el.onerror = null; fallback(); };
-    el.onload = () => { imgCache.set(key, el.src); ok(); };
+    el.onload = () => { if (el.naturalWidth < 20) { el.onload = null; fallback(); return; } imgCache.set(key, el.src); ok(); };   // v3.10: 빈 그림이 오면 서버로 다시
     el.src = 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(ref.id) + '&sz=w' + size;
   } else fallback();
 }
@@ -1754,7 +1754,7 @@ function msgActions(id){
 function startChatPoll(){ stopChatPoll(); S.chatTimer = setInterval(() => { if (!document.hidden && S.tab==='chat' && !S.uploads.length) loadChats(false); }, 5000); }
 setInterval(() => { if (S.me && !document.hidden && S.tab !== 'chat' && !$('main').classList.contains('hidden')) loadChats(false); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.tab === 'chat') loadChats(false); });
-/* v3.9 새 버전 자동 새로고침: 앱을 다시 볼 때·10분마다 GitHub의 최신 index.html 버전을 확인 */
+/* v3.10 새 버전 자동 새로고침: 앱을 다시 볼 때·10분마다 GitHub의 최신 index.html 버전을 확인 */
 let __updLast = 0;
 function updBusy(){ const c = $('chatText'); return $('layer').children.length > 0 || S.uploads.length > 0 || !!(c && c.value.trim()); }
 function updBanner(v){
@@ -1840,7 +1840,7 @@ window.addEventListener('popstate', () => { if ($('layer').children.length) clos
 start();
 </script>
 <script>
-/* v3.9 loader */
+/* v3.10 loader */
 (function(){
   var el = document.getElementById('appjs');
   window.__appCode = el ? el.textContent : '';
